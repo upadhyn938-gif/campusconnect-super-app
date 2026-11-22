@@ -1,0 +1,101 @@
+
+/* CampusConnect - Custom Website Styles */
+
+/* General page styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fb;
+    color: #253047;
+    line-height: 1.6;
+}
+
+/* Navigation bar */
+.navbar {
+    padding: 18px 0;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+}
+
+.nav-link {
+    font-weight: 500;
+}
+
+/* Page headings */
+h1 {
+    color: #174a88;
+    font-weight: bold;
+}
+
+h2 {
+    color: #245b99;
+    margin-bottom: 20px;
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+/* Buttons */
+.btn {
+    border-radius: 8px;
+    padding: 10px 20px;
+}
+
+/* Search input */
+#event-search {
+    max-width: 600px;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+/* Interactive messages */
+#event-message,
+#menu-message {
+    font-weight: 500;
+    color: #174a88;
+}
+
+/* Footer */
+footer {
+    margin-top: 60px;
+    border-top: 1px solid #ddd;
+}
+
+/* Responsive styling for smaller screens */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    h2 {
+        font-size: 1.4rem;
+    }
+
+    .container {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .btn {
+        width: 100%;
+        margin-bottom: 8px;
+    }
+}
+
+/* Keyboard accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #ffbf47;
+    outline-offset: 3px;
+}
