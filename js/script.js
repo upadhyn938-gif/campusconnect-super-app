@@ -8,6 +8,9 @@ const weatherInfo = document.getElementById("weather-info");
 
 if (weatherButton && weatherInfo) {
     weatherButton.addEventListener("click", async () => {
+        // Prevent repeated requests while loading.
+        weatherButton.disabled = true;
+        weatherButton.textContent = "Loading...";
         weatherInfo.textContent = "Loading weather...";
 
         try {
@@ -26,14 +29,30 @@ if (weatherButton && weatherInfo) {
             const data = await response.json();
             const current = data.current;
 
+            // Validate the weather data before displaying it.
+            if (
+                !current ||
+                !Number.isFinite(current.temperature_2m) ||
+                !Number.isFinite(current.relative_humidity_2m) ||
+                !Number.isFinite(current.wind_speed_10m)
+            ) {
+                throw new Error("Incomplete weather data");
+            }
+
             weatherInfo.textContent =
                 `Lynchburg Weather: ${current.temperature_2m}°F, ` +
                 `Humidity: ${current.relative_humidity_2m}%, ` +
                 `Wind: ${current.wind_speed_10m} mph`;
+
         } catch (error) {
             weatherInfo.textContent =
-                "Unable to load weather. Please try again.";
+                "Unable to load weather. Please check your connection and try again.";
             console.error("Weather API error:", error);
+
+        } finally {
+            // Restore the button after success or failure.
+            weatherButton.disabled = false;
+            weatherButton.textContent = "Check Weather";
         }
     });
 }
@@ -89,7 +108,7 @@ if (holidayInfo) {
         try {
             const year = new Date().getFullYear();
             const response = await fetch(
-                `https://date.nager.at/api/v3/NextPublicHolidays/US`
+                "https://date.nager.at/api/v3/NextPublicHolidays/US"
             );
 
             if (!response.ok) {
