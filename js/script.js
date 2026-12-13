@@ -47,6 +47,7 @@ if (weatherButton && weatherInfo) {
         } catch (error) {
             weatherInfo.textContent =
                 "Unable to load weather. Please check your connection and try again.";
+
             console.error("Weather API error:", error);
 
         } finally {
@@ -57,13 +58,16 @@ if (weatherButton && weatherInfo) {
     });
 }
 
-// EVENTS PAGE: Search through example event cards.
+
+// EVENTS PAGE: Search and filter campus events.
 const searchButton = document.getElementById("search-btn");
 const searchInput = document.getElementById("event-search");
 const eventMessage = document.getElementById("event-message");
 
 if (searchButton && searchInput && eventMessage) {
-    searchButton.addEventListener("click", () => {
+
+    // Filter events by name, description, or category.
+    function filterEvents() {
         const keyword = searchInput.value.trim().toLowerCase();
         const cards = document.querySelectorAll(".event-card");
         let matches = 0;
@@ -79,14 +83,52 @@ if (searchButton && searchInput && eventMessage) {
             }
         });
 
-        eventMessage.textContent =
-            matches === 0
-                ? "No matching events found."
-                : `${matches} event(s) found.`;
+        // Display appropriate feedback for each search.
+        if (keyword === "") {
+            eventMessage.textContent =
+                "Showing all campus events.";
+        } else if (matches === 0) {
+            eventMessage.textContent =
+                "No matching events found. Try a different keyword.";
+        } else {
+            eventMessage.textContent =
+                `${matches} matching event(s) found.`;
+        }
+    }
+
+    // Search when the button is clicked.
+    searchButton.addEventListener("click", filterEvents);
+
+    // Allow users to search by pressing Enter.
+    searchInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            filterEvents();
+        }
+    });
+
+    // Restore all events when the search field is cleared.
+    searchInput.addEventListener("input", () => {
+        if (searchInput.value.trim() === "") {
+            filterEvents();
+        }
     });
 }
 
-// EVENTS PAGE: Show details when an event button is clicked.
+
+// EVENTS PAGE: Additional information for sample events.
+const eventDetails = {
+    "Student Club Fair":
+        "Discover student organizations, meet club representatives, and explore leadership opportunities.",
+
+    "Career Development Workshop":
+        "Practice interview techniques, improve your resume, and learn about career preparation.",
+
+    "Campus Game Night":
+        "Enjoy board games, group activities, and opportunities to meet other students."
+};
+
+// Display additional information about the selected event.
 document.querySelectorAll(".event-details").forEach((button) => {
     button.addEventListener("click", () => {
         const eventName = button.dataset.event;
@@ -94,7 +136,7 @@ document.querySelectorAll(".event-details").forEach((button) => {
 
         if (message) {
             message.textContent =
-                `${eventName}: More event details will be added soon.`;
+                `${eventName}: ${eventDetails[eventName] || "Details are unavailable."}`;
         }
     });
 });
@@ -156,6 +198,7 @@ if (holidayInfo) {
                 holidayInfo.textContent =
                     "No upcoming holiday information available.";
             }
+
         } catch (error) {
             holidayInfo.textContent =
                 "Holiday information is temporarily unavailable. Please try again later.";
@@ -166,6 +209,7 @@ if (holidayInfo) {
 
     loadHolidays();
 }
+
 
 // DINING PAGE: Show sample menu information.
 document.querySelectorAll(".menu-btn").forEach((button) => {

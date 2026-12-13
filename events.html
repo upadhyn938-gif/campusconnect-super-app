@@ -16,7 +16,7 @@
 
     <!-- Header and navigation -->
     <header>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary" aria-label="Main navigation">
             <div class="container">
                 <a class="navbar-brand fw-bold" href="index.html">CampusConnect</a>
 
@@ -36,7 +36,7 @@
                             <a class="nav-link active" aria-current="page" href="events.html">Campus Events</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="dining.html">Dining & Resources</a>
+                            <a class="nav-link" href="dining.html">Dining &amp; Resources</a>
                         </li>
                     </ul>
                 </div>
@@ -54,68 +54,90 @@
             </p>
         </section>
 
-        <!-- Search and filter area -->
+        <!-- Accessible event search and filter area -->
         <section class="mb-5" aria-labelledby="search-heading">
             <h2 id="search-heading">Find an Event</h2>
 
             <label for="event-search" class="form-label">
                 Search campus events
             </label>
+
             <input type="search" id="event-search"
                 class="form-control"
-                placeholder="Search events by name or category">
+                placeholder="Search events by name or category"
+                aria-describedby="search-help"
+                aria-controls="events-container">
 
-            <button id="search-btn" class="btn btn-primary mt-3">
+            <p id="search-help" class="form-text">
+                Try searching for Career, Social, or Student Life.
+            </p>
+
+            <button id="search-btn" type="button"
+                class="btn btn-primary mt-3"
+                aria-controls="events-container">
                 Search Events
             </button>
         </section>
 
-        <!-- Example campus events -->
+        <!-- Sample campus events -->
         <section class="mb-5" aria-labelledby="events-heading">
-            <h2 id="events-heading">Upcoming Events</h2>
+            <h2 id="events-heading">Explore Campus Events</h2>
+
             <p class="text-muted">
-                Example events for our MVP. Actual campus dates
-                and details will be added later.
+                Explore sample campus activities. These events are
+                illustrative and do not represent confirmed campus schedules.
             </p>
 
             <div id="events-container" class="row g-4">
 
-                <div class="col-md-4 event-card">
+                <!-- Student Club Fair -->
+                <div class="col-12 col-md-6 col-lg-4 event-card">
                     <article class="card h-100">
                         <div class="card-body">
                             <h3 class="h5">Student Club Fair</h3>
                             <p>Explore student organizations and clubs.</p>
                             <p><strong>Category:</strong> Student Life</p>
-                            <button class="btn btn-outline-primary event-details"
-                                data-event="Student Club Fair">
+
+                            <button type="button"
+                                class="btn btn-outline-primary event-details"
+                                data-event="Student Club Fair"
+                                aria-label="View details for Student Club Fair">
                                 View Details
                             </button>
                         </div>
                     </article>
                 </div>
 
-                <div class="col-md-4 event-card">
+                <!-- Career Development Workshop -->
+                <div class="col-12 col-md-6 col-lg-4 event-card">
                     <article class="card h-100">
                         <div class="card-body">
                             <h3 class="h5">Career Development Workshop</h3>
                             <p>Learn resume and interview skills.</p>
                             <p><strong>Category:</strong> Career</p>
-                            <button class="btn btn-outline-primary event-details"
-                                data-event="Career Development Workshop">
+
+                            <button type="button"
+                                class="btn btn-outline-primary event-details"
+                                data-event="Career Development Workshop"
+                                aria-label="View details for Career Development Workshop">
                                 View Details
                             </button>
                         </div>
                     </article>
                 </div>
 
-                <div class="col-md-4 event-card">
+                <!-- Campus Game Night -->
+                <div class="col-12 col-md-6 col-lg-4 event-card">
                     <article class="card h-100">
                         <div class="card-body">
                             <h3 class="h5">Campus Game Night</h3>
                             <p>Meet students and enjoy an evening of games.</p>
                             <p><strong>Category:</strong> Social</p>
-                            <button class="btn btn-outline-primary event-details"
-                                data-event="Campus Game Night">
+
+                            <button type="button"
+                                class="btn btn-outline-primary event-details"
+                                data-event="Campus Game Night"
+                                aria-label="View details for Campus Game Night">
                                 View Details
                             </button>
                         </div>
@@ -123,18 +145,26 @@
                 </div>
 
             </div>
-            <p id="event-message" class="mt-3" aria-live="polite"></p>
+
+            <!-- Dynamic search results and event details -->
+            <p id="event-message" class="mt-3"
+                role="status" aria-live="polite"></p>
         </section>
 
-        <!-- API content placeholder -->
+        <!-- Dynamic public holiday information from Nager.Date API -->
         <section class="mb-5" aria-labelledby="calendar-heading">
-            <h2 id="calendar-heading">Calendar & Holidays</h2>
+            <h2 id="calendar-heading">Calendar &amp; Holidays</h2>
+
             <div class="card p-4">
-                <p id="holiday-info" aria-live="polite">
-                    Public holiday information will appear here
-                    when our calendar API is connected.
+                <p id="holiday-info" role="status" aria-live="polite">
+                    Loading upcoming US public holiday information...
                 </p>
             </div>
+
+            <p class="form-text mt-2">
+                Public holiday information is provided by the Nager.Date API
+                and does not represent the university's academic calendar.
+            </p>
         </section>
     </main>
 
