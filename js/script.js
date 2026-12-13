@@ -211,15 +211,31 @@ if (holidayInfo) {
 }
 
 
-// DINING PAGE: Show sample menu information.
+// DINING PAGE: Sample menu information.
+const diningMenus = {
+    "Main Dining Hall":
+        "Breakfast: Eggs, pancakes, oatmeal, and fresh fruit. " +
+        "Lunch: Sandwiches, salads, pasta, and soup. " +
+        "Dinner: Rice, grilled chicken, vegetables, and vegetarian options.",
+
+    "Campus Cafe":
+        "Drinks: Coffee, tea, smoothies, and juice. " +
+        "Light meals: Sandwiches, wraps, and salads. " +
+        "Snacks: Muffins, cookies, and fresh fruit."
+};
+
+// Display the selected sample menu.
 document.querySelectorAll(".menu-btn").forEach((button) => {
     button.addEventListener("click", () => {
         const location = button.dataset.menu;
         const message = document.getElementById("menu-message");
 
         if (message) {
-            message.textContent =
-                `${location}: Sample menu information will be added soon.`;
+            const menu = diningMenus[location];
+
+            message.textContent = menu
+                ? `${location} — Sample Menu: ${menu}`
+                : "Menu information is currently unavailable.";
         }
     });
 });
