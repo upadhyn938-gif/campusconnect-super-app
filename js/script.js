@@ -99,14 +99,16 @@ document.querySelectorAll(".event-details").forEach((button) => {
     });
 });
 
+
 // EVENTS PAGE: Public holiday API integration.
-// This is general US holiday data, not a campus event calendar.
+// Displays the next upcoming US public holiday.
 const holidayInfo = document.getElementById("holiday-info");
 
 if (holidayInfo) {
     async function loadHolidays() {
+        holidayInfo.textContent = "Loading holiday information...";
+
         try {
-            const year = new Date().getFullYear();
             const response = await fetch(
                 "https://date.nager.at/api/v3/NextPublicHolidays/US"
             );
@@ -117,18 +119,47 @@ if (holidayInfo) {
 
             const holidays = await response.json();
 
-            if (holidays.length > 0) {
-                const holiday = holidays[0];
+            // Validate the API response.
+            if (!Array.isArray(holidays)) {
+                throw new Error("Invalid holiday data");
+            }
+
+            // Get today's local date.
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            // Exclude past holidays and sort by date.
+            const upcomingHolidays = holidays
+                .filter((holiday) =>
+                    holiday.date &&
+                    holiday.localName &&
+                    new Date(holiday.date + "T00:00:00") >= today
+                )
+                .sort((a, b) => a.date.localeCompare(b.date));
+
+            if (upcomingHolidays.length > 0) {
+                const holiday = upcomingHolidays[0];
+
+                // Format the date for easier reading.
+                const formattedDate = new Date(
+                    holiday.date + "T00:00:00"
+                ).toLocaleDateString("en-US", {
+                    weekday: "long",
+                    month: "long",
+                    day: "numeric",
+                    year: "numeric"
+                });
+
                 holidayInfo.textContent =
-                    `Next US public holiday: ${holiday.localName} ` +
-                    `(${holiday.date}).`;
+                    `Next US public holiday: ${holiday.localName} - ${formattedDate}.`;
             } else {
                 holidayInfo.textContent =
                     "No upcoming holiday information available.";
             }
         } catch (error) {
             holidayInfo.textContent =
-                "Holiday information is temporarily unavailable.";
+                "Holiday information is temporarily unavailable. Please try again later.";
+
             console.error("Holiday API error:", error);
         }
     }
